@@ -6,6 +6,7 @@ import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 
 final getIt = GetIt.instance;
+
 Future<void> setupGetIt() async {
   Dio dio = DioHelper.getDio();
   getIt.registerLazySingleton<ApiService>(() => ApiService(dio));

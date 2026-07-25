@@ -1,25 +1,20 @@
-import 'package:appointment_app/core/helpers/extentions.dart';
 import 'package:appointment_app/core/helpers/separator_helper.dart';
 import 'package:appointment_app/core/theming/styles.dart';
 import 'package:appointment_app/core/widgets/custom_login_button.dart';
+import 'package:appointment_app/features/login/data/models/login_request_model.dart';
+import 'package:appointment_app/features/login/logic/login_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../core/routing/routes.dart';
-import '../../../../core/widgets/custom_form_field.dart';
 import '../widgets/already_have_account.dart';
+import '../widgets/email_and_password.dart';
 import '../widgets/terms_conditons_text.dart';
+import '../widgets/login_bloc_listener.dart';
 
-class LoginScreen extends StatefulWidget {
+class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
 
-  @override
-  State<LoginScreen> createState() => _LoginScreenState();
-}
-
-class _LoginScreenState extends State<LoginScreen> {
-  bool isObscured = true;
-  final formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -42,50 +37,29 @@ class _LoginScreenState extends State<LoginScreen> {
                   style: TextStyles.font14GreyNormal,
                 ),
                 SeparatorHelper.vertical(35),
-                Form(
-                  key: formKey,
-                  child: Column(
-                    children: [
-                      CustomFormField(hintText: 'Email'),
-                      SeparatorHelper.vertical(15),
-                      CustomFormField(
-                        hintText: 'Password',
-                        obscured: isObscured,
-
-                        suffix: GestureDetector(
-                          onTap: () {
-                            setState(() {
-                              isObscured = !isObscured;
-                            });
-                          },
-                          child: Icon(
-                            isObscured
-                                ? Icons.visibility_off
-                                : Icons.visibility,
-                          ),
-                        ),
+                Column(
+                  children: [
+                    EmailAndPassword(),
+                    Align(
+                      alignment: AlignmentDirectional.bottomEnd,
+                      child: Text(
+                        'Forgot Password?',
+                        style: TextStyles.font12BlueNormal,
                       ),
-                      SeparatorHelper.vertical(24),
-                      Align(
-                        alignment: AlignmentDirectional.bottomEnd,
-                        child: Text(
-                          'Forgot Password?',
-                          style: TextStyles.font12BlueNormal,
-                        ),
-                      ),
-                      SeparatorHelper.vertical(40),
-                      CustomLoginButton(
-                        buttonName: 'Login',
-                        function: () {
-                          context.pushNamed(Routes.homeScreen);
-                        },
-                      ),
-                      SeparatorHelper.vertical(20),
-                      TermsAndConditions(),
-                      SeparatorHelper.vertical(40),
-                      AlreadyHaveAccount(),
-                    ],
-                  ),
+                    ),
+                    SeparatorHelper.vertical(40),
+                    CustomLoginButton(
+                      buttonName: 'Login',
+                      function: () {
+                        validateThenLogin(context);
+                      },
+                    ),
+                    SeparatorHelper.vertical(20),
+                    TermsAndConditions(),
+                    SeparatorHelper.vertical(40),
+                    AlreadyHaveAccount(),
+                    LoginBlocListener(),
+                  ],
                 ),
               ],
             ),
@@ -93,5 +67,16 @@ class _LoginScreenState extends State<LoginScreen> {
         ),
       ),
     );
+  }
+
+  void validateThenLogin(BuildContext context) {
+    if (context.read<LoginCubit>().formKey.currentState!.validate()) {
+      context.read<LoginCubit>().emitLogin(
+        LoginRequestModel(
+          email: context.read<LoginCubit>().emailController.text,
+          password: context.read<LoginCubit>().passwordController.text,
+        ),
+      );
+    }
   }
 }

@@ -13,6 +13,8 @@ class CustomFormField extends StatelessWidget {
   final Color? defaultBorder;
   final bool? obscured;
   final Widget? suffix;
+  final TextEditingController controller;
+  final Function(String?) validator;
 
   const CustomFormField({
     this.contentPadding,
@@ -24,11 +26,14 @@ class CustomFormField extends StatelessWidget {
     this.suffix,
     super.key,
     required this.hintText,
+    required this.controller,
+    required this.validator,
   });
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      controller: controller,
       obscureText: obscured ?? false,
       cursorColor: AppColors.mainBlue,
       style: TextStyles.font14DarkBlueMedium,
@@ -42,6 +47,14 @@ class CustomFormField extends StatelessWidget {
         hintStyle: textStyle ?? TextStyles.font14LightGrey2Medium,
         fillColor: backgroundColor ?? AppColors.lightGrey,
         suffixIcon: suffix,
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: BorderSide(color: Colors.red, width: 1.4),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: BorderSide(color: Colors.red, width: 1.4),
+        ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
           borderSide: BorderSide(
@@ -49,7 +62,6 @@ class CustomFormField extends StatelessWidget {
             width: 1.4,
           ),
         ),
-
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
           borderSide: BorderSide(
@@ -58,6 +70,10 @@ class CustomFormField extends StatelessWidget {
           ),
         ),
       ),
+
+      validator: (value) {
+        return validator(value);
+      },
     );
   }
 }

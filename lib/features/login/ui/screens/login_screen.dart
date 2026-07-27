@@ -1,13 +1,12 @@
 import 'package:appointment_app/core/helpers/separator_helper.dart';
 import 'package:appointment_app/core/theming/styles.dart';
 import 'package:appointment_app/core/widgets/custom_login_button.dart';
-import 'package:appointment_app/features/login/data/models/login_request_model.dart';
 import 'package:appointment_app/features/login/logic/login_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../widgets/already_have_account.dart';
+import '../widgets/not_have_account.dart';
 import '../widgets/email_and_password.dart';
 import '../widgets/terms_conditons_text.dart';
 import '../widgets/login_bloc_listener.dart';
@@ -57,7 +56,7 @@ class LoginScreen extends StatelessWidget {
                     SeparatorHelper.vertical(20),
                     TermsAndConditions(),
                     SeparatorHelper.vertical(40),
-                    AlreadyHaveAccount(),
+                    NotHaveAccount(),
                     LoginBlocListener(),
                   ],
                 ),
@@ -71,12 +70,7 @@ class LoginScreen extends StatelessWidget {
 
   void validateThenLogin(BuildContext context) {
     if (context.read<LoginCubit>().formKey.currentState!.validate()) {
-      context.read<LoginCubit>().emitLogin(
-        LoginRequestModel(
-          email: context.read<LoginCubit>().emailController.text,
-          password: context.read<LoginCubit>().passwordController.text,
-        ),
-      );
+      context.read<LoginCubit>().emitLogin();
     }
   }
 }

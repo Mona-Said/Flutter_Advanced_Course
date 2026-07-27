@@ -14,9 +14,14 @@ class LoginCubit extends Cubit<LoginState> {
   TextEditingController passwordController = TextEditingController();
   final formKey = GlobalKey<FormState>();
 
-  void emitLogin(LoginRequestModel loginRequestModel) async {
+  void emitLogin() async {
     emit(LoginState.loading());
-    final response = await _loginRepo.login(loginRequestModel);
+    final response = await _loginRepo.login(
+      LoginRequestModel(
+        email: emailController.text,
+        password: passwordController.text,
+      ),
+    );
     response.when(
       success: (loginResponse) {
         emit(LoginState.success(loginResponse));

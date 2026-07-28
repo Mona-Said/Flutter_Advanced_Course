@@ -13,6 +13,7 @@ class DocdocApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return ScreenUtilInit(
       minTextAdapt: true,
+      splitScreenMode: true,
       designSize: Size(375, 812),
       child: MaterialApp(
         theme: ThemeData(

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "148510847789",
+    "project_id": "flutter-app-distribution-5e7d0",
+    "storage_bucket": "flutter-app-distribution-5e7d0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:148510847789:android:178a58163e2a67f27999a4",
+        "android_client_info": {
+          "package_name": "com.example.appointment_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCtukpb1ODB51nnchTxwq8Jb4iWmpjTnhg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

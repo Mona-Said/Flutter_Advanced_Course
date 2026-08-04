@@ -49,7 +49,7 @@ android {
                 type = "string",
                 name = "app_name",
                 value = "DocDoc Development")
-            applicationIdSuffix = ".development"
+            //applicationIdSuffix = ".development"
         }
         create("production") {
             dimension = "default"

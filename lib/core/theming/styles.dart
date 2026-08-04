@@ -26,7 +26,7 @@ class TextStyles {
   static TextStyle font16WhiteSemiBold = TextStyle(
     color: Colors.white,
     fontWeight: AppFonts.semiBold,
-    fontSize: 17.sp,
+    fontSize: 16.sp,
   );
 
   static TextStyle font24BlueBold = TextStyle(
@@ -85,5 +85,47 @@ class TextStyles {
     color: AppColors.mainBlue,
     fontWeight: AppFonts.semiBold,
     fontSize: 14.sp,
+  );
+
+  static TextStyle font18DarkBlueBold = TextStyle(
+    color: AppColors.darkBlue,
+    fontWeight: AppFonts.bold,
+    fontSize: 18.sp,
+  );
+
+   static TextStyle font11LightGrey2Normal = TextStyle(
+    color: AppColors.lightGreyText3,
+    fontWeight: AppFonts.normal,
+    fontSize: 11.sp,
+  );
+
+    static TextStyle font18WhiteMedium = TextStyle(
+    color: Colors.white,
+    fontWeight: AppFonts.medium,
+    fontSize: 18.sp,
+  );
+
+    static TextStyle font18DarkBlueSemiBold = TextStyle(
+    color: AppColors.darkBlue,
+    fontWeight: AppFonts.semiBold,
+    fontSize: 18.sp,
+  );
+
+    static TextStyle font12DarkBlueNormal = TextStyle(
+    color: AppColors.darkBlue,
+    fontWeight: AppFonts.normal,
+    fontSize: 12.sp,
+  );
+
+    static TextStyle font16DarkBlueBold = TextStyle(
+    color: AppColors.darkBlue,
+    fontWeight: AppFonts.bold,
+    fontSize: 16.sp,
+  );
+
+    static TextStyle font12GreyMedium = TextStyle(
+    color: AppColors.greyText,
+    fontSize: 12.sp,
+    fontWeight: AppFonts.medium,
   );
 }

@@ -1,11 +1,13 @@
 import 'package:appointment_app/core/helpers/separator_helper.dart';
 import 'package:appointment_app/core/theming/colors.dart';
 import 'package:appointment_app/core/theming/styles.dart';
+import 'package:appointment_app/features/home/data/models/home_spcialization_response_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class DoctorSpecialityWidget extends StatelessWidget {
-  const DoctorSpecialityWidget({super.key});
+  final List<Data> specialityData;
+  const DoctorSpecialityWidget({super.key,required this.specialityData});
 
   @override
   Widget build(BuildContext context) {
@@ -14,14 +16,14 @@ class DoctorSpecialityWidget extends StatelessWidget {
       child: ListView.separated(
         physics: AlwaysScrollableScrollPhysics(),
         scrollDirection: Axis.horizontal,
-        itemBuilder: (context,index)=>buildItemList(),
+        itemBuilder: (context,index)=>buildItemList(specialityData[index]),
          separatorBuilder: (context,index)=>SeparatorHelper.horizontal(16),
-          itemCount: 10,
+          itemCount: specialityData.length,
           ),
     );
   }
 
-  Widget buildItemList(){
+  Widget buildItemList(Data model){
     return Column(
       children: [
         CircleAvatar(
@@ -33,7 +35,7 @@ class DoctorSpecialityWidget extends StatelessWidget {
           ),
         ),
         SeparatorHelper.vertical(12),
-        Text('Neurologic',style: TextStyles.font12DarkBlueNormal,),
+        Text('${model.name}',style: TextStyles.font12DarkBlueNormal,),
       ],
     );
 

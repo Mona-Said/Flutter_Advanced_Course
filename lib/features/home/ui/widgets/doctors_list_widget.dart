@@ -1,25 +1,27 @@
 import 'package:appointment_app/core/helpers/separator_helper.dart';
 import 'package:appointment_app/core/theming/colors.dart';
 import 'package:appointment_app/core/theming/styles.dart';
+import 'package:appointment_app/features/home/data/models/home_spcialization_response_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class DoctorsListWidget extends StatelessWidget {
-  const DoctorsListWidget({super.key});
+  final List<Doctors> doctorsList;
+  const DoctorsListWidget({super.key,required this.doctorsList});
 
   @override
   Widget build(BuildContext context) {
     return Expanded(
       child: ListView.separated(
         scrollDirection: Axis.vertical,
-        itemBuilder: (context,index)=>buildItemList(),
+        itemBuilder: (context,index)=>buildItemList(doctorsList[index]),
          separatorBuilder: (context,index)=>SeparatorHelper.vertical(20),
-          itemCount: 10,
+          itemCount: doctorsList.length,
           ),
     );
   }
 
-  Widget buildItemList(){
+  Widget buildItemList(Doctors model){
     return  Row(
       children: [
         ClipRRect(
@@ -37,9 +39,11 @@ class DoctorsListWidget extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Dr. Mona Said',style: TextStyles.font16DarkBlueBold,),
+            Text('${model.name}',style: TextStyles.font16DarkBlueBold,),
             SeparatorHelper.vertical(8),
-            Text('General  |  Alexandria , Egypt',style: TextStyles.font12GreyMedium,),
+            Text('${model.degree}  |  ${model.phone}',style: TextStyles.font12GreyMedium,),
+            SeparatorHelper.vertical(8),
+            Text('${model.email}',style: TextStyles.font12GreyMedium,),
           ],
         ),
       ],

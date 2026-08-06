@@ -1,5 +1,6 @@
 import 'package:appointment_app/core/di/dependency_injection.dart';
 import 'package:appointment_app/core/routing/routes.dart';
+import 'package:appointment_app/features/home/logic/cubit/home_cubit.dart';
 import 'package:appointment_app/features/login/logic/login_cubit.dart';
 import 'package:appointment_app/features/login/ui/screens/login_screen.dart';
 import 'package:appointment_app/features/signup/logic/signup_cubit.dart';
@@ -11,7 +12,7 @@ import '../../features/onboarding/ui/screens/onboarding_screen.dart';
 import '../../features/signup/ui/screens/signup_screen.dart';
 
 class AppRouter {
-  Route generateRoute(RouteSettings settings) {
+  Route? generateRoute(RouteSettings settings) {
     switch (settings.name) {
       case Routes.onboardingScreen:
         return MaterialPageRoute(builder: (_) => OnboardingScreen());
@@ -30,13 +31,11 @@ class AppRouter {
           ),
         );
       case Routes.homeScreen:
-        return MaterialPageRoute(builder: (_) => HomeScreen());
+        return MaterialPageRoute(builder: (_) => BlocProvider(
+          create: ( context)=>HomeCubit(getIt())..getSpecializationData(),
+        child: HomeScreen()));
       default:
-        return MaterialPageRoute(
-          builder: (_) => Scaffold(
-            body: Center(child: Text('No page found for ${settings.name}')),
-          ),
-        );
+        return null;
     }
   }
 }

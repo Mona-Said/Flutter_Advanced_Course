@@ -25,7 +25,7 @@ class DioHelper {
   static void addHeaders(){
      dio?.options.headers={
     'Accept':'application/json',
-    'Authorization':'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL3ZjYXJlLmludGVncmF0aW9uMjUuY29tL2FwaS9hdXRoL2xvZ2luIiwiaWF0IjoxNzg1OTcyNDU2LCJleHAiOjE3ODYwNTg4NTYsIm5iZiI6MTc4NTk3MjQ1NiwianRpIjoid1pSamVNT1RQYjBDdzBVSCIsInN1YiI6IjczMzQiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.lwFFW2ha3ANies5wYgeR01pWX_RAlkHcipo46Pwu3Rs'
+    'Authorization':'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL3ZjYXJlLmludGVncmF0aW9uMjUuY29tL2FwaS9hdXRoL2xvZ2luIiwiaWF0IjoxNzg2MTQzNjg2LCJleHAiOjE3ODYyMzAwODYsIm5iZiI6MTc4NjE0MzY4NiwianRpIjoieDBDVVFSR2hrWlpaazNSYSIsInN1YiI6IjczNDgiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.GP8mA-IfC3HtUmixt7OMhNlW9xTj7JNwY0K8lKzkPyo'
     };
   }
 

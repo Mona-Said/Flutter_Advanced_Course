@@ -1,3 +1,5 @@
+import 'package:appointment_app/core/helpers/constants_strings.dart';
+import 'package:appointment_app/core/helpers/shared_pref.dart';
 import 'package:dio/dio.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
@@ -22,10 +24,16 @@ class DioHelper {
     }
   }
 
-  static void addHeaders(){
+  static void addHeaders()async{
      dio?.options.headers={
     'Accept':'application/json',
-    'Authorization':'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL3ZjYXJlLmludGVncmF0aW9uMjUuY29tL2FwaS9hdXRoL2xvZ2luIiwiaWF0IjoxNzg2MTQzNjg2LCJleHAiOjE3ODYyMzAwODYsIm5iZiI6MTc4NjE0MzY4NiwianRpIjoieDBDVVFSR2hrWlpaazNSYSIsInN1YiI6IjczNDgiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.GP8mA-IfC3HtUmixt7OMhNlW9xTj7JNwY0K8lKzkPyo'
+    'Authorization':'Bearer ${ await SharedPrefrencesManger.getAndSecureString(SharedPrefKeys.userToken)}'
+    };
+  }
+
+  static void refreshTokenAfterLogedIn(String token){
+     dio?.options.headers={
+    'Authorization':'Bearer $token'
     };
   }
 

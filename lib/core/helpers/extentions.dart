@@ -23,3 +23,7 @@ extension Navigation on BuildContext {
 
   void pop() => Navigator.of(this).pop();
 }
+
+extension StringExtention on String?{
+   bool isEmptyOrNull()=>this==null ||this=='';
+}

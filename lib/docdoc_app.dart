@@ -1,3 +1,4 @@
+import 'package:appointment_app/core/helpers/constants_strings.dart';
 import 'package:appointment_app/core/routing/app_router.dart';
 import 'package:appointment_app/core/theming/colors.dart';
 import 'package:flutter/material.dart';
@@ -21,7 +22,7 @@ class DocdocApp extends StatelessWidget {
           scaffoldBackgroundColor: Colors.white,
         ),
         debugShowCheckedModeBanner: false,
-        initialRoute: Routes.homeScreen,
+        initialRoute: isLogedIn?Routes.homeScreen:Routes.loginScreen,
         onGenerateRoute: appRouter.generateRoute,
       ),
     );

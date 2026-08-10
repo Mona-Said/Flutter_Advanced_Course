@@ -16,7 +16,7 @@ void main() async{
   runApp(DocdocApp(appRouter: AppRouter()));
 }
 Future<void> checkIsLogedIn()async{
-    String? userToken= await SharedPrefrencesManger.getAndSecureString(SharedPrefKeys.userToken);
+    String? userToken= await SharedPrefrencesManger.getString(SharedPrefKeys.userToken);
     if(!userToken.isEmptyOrNull()){
       isLogedIn=true;
     }else{

@@ -4,6 +4,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SharedPrefrencesManger{
+  
   SharedPrefrencesManger._();
 
   static dynamic removeData(String key)async{
@@ -63,16 +64,16 @@ class SharedPrefrencesManger{
     return sharedPreferences.getDouble(key)??0.0;
   }
 
-  static setAndSecureString(String key,value) async{
+  static  setAndSecureString(String key,value) async{
     final securedData = FlutterSecureStorage();
     debugPrint('FlutterSecureStorage : setData with key : $key and value : $value');
     await securedData.write(key: key, value: value);
   }
 
-  static getAndSecureString(String key) async{
+  static  getAndSecureString(String key) async{
     final securedData = FlutterSecureStorage();
     debugPrint('FlutterSecureStorage : getData with key : $key');
-    await securedData.read(key: key);
+     await securedData.read(key: key);
   }
 
   static clearAndSecureString() async{

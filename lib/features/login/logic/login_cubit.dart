@@ -37,7 +37,7 @@ class LoginCubit extends Cubit<LoginState> {
   }
 
   Future<void>saveTokenAfterLogin(String token) async{
-    await SharedPrefrencesManger.setAndSecureString(SharedPrefKeys.userToken,token);
+    await SharedPrefrencesManger.setData(SharedPrefKeys.userToken,token);
     DioHelper.refreshTokenAfterLogedIn(token);
 
   }

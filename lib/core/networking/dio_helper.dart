@@ -27,7 +27,7 @@ class DioHelper {
   static void addHeaders()async{
      dio?.options.headers={
     'Accept':'application/json',
-    'Authorization':'Bearer ${ await SharedPrefrencesManger.getAndSecureString(SharedPrefKeys.userToken)}'
+    'Authorization':'Bearer ${ await SharedPrefrencesManger.getString(SharedPrefKeys.userToken)}'
     };
   }
 

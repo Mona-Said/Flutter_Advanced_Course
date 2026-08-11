@@ -1,8 +1,9 @@
 import 'package:appointment_app/core/helpers/separator_helper.dart';
 import 'package:appointment_app/features/home/ui/widgets/app_bar_widget.dart';
 import 'package:appointment_app/features/home/ui/widgets/card_home.dart';
-import 'package:appointment_app/features/home/ui/widgets/home_bloc_builder.dart';
-import 'package:appointment_app/features/home/ui/widgets/speciality_row_text.dart';
+import 'package:appointment_app/features/home/ui/widgets/doctors_widgets/doctors_bloc_builder.dart';
+import 'package:appointment_app/features/home/ui/widgets/speciality_widgets/speciality_bloc_builder.dart';
+import 'package:appointment_app/features/home/ui/widgets/speciality_widgets/speciality_row_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -27,7 +28,12 @@ class HomeScreen extends StatelessWidget {
               SeparatorHelper.vertical(24),
               SpecialityRowText(),
               SeparatorHelper.vertical(18),
-              HomeBlocBuilder(),
+              SpecialityBlocBuilder(),
+              SeparatorHelper.vertical(10),
+              DoctorsBlocBuilder(),
+              SeparatorHelper.vertical(20),
+           
+            
           
         
           ]),

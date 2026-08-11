@@ -117,6 +117,12 @@ class TextStyles {
     fontSize: 12.sp,
   );
 
+    static TextStyle font12DarkBlueBold = TextStyle(
+    color: AppColors.darkBlue,
+    fontWeight: AppFonts.bold,
+    fontSize: 12.sp,
+  );
+
     static TextStyle font16DarkBlueBold = TextStyle(
     color: AppColors.darkBlue,
     fontWeight: AppFonts.bold,

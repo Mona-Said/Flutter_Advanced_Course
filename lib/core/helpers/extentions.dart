@@ -27,3 +27,7 @@ extension Navigation on BuildContext {
 extension StringExtention on String?{
    bool isEmptyOrNull()=>this==null ||this=='';
 }
+
+extension ListExtention<T> on List<T>?{
+   bool isEmptyOrNull()=>this==null ||this==[];
+}

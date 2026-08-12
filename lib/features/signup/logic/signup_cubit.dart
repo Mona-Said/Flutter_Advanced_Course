@@ -1,12 +1,11 @@
 import 'package:appointment_app/core/networking/api_result.dart';
 import 'package:appointment_app/features/signup/data/models/signup_request_model.dart';
 import 'package:appointment_app/features/signup/data/repo/signup_repo.dart';
+import 'package:appointment_app/features/signup/logic/signup_state.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'signup_state.dart';
-part 'signup_cubit.freezed.dart';
+
 
 class SignUpCubit extends Cubit<SignUpState> {
   final SignUpRepo _signUpRepo;
@@ -36,8 +35,8 @@ class SignUpCubit extends Cubit<SignUpState> {
       success: (signupResponse) {
         emit(SignUpState.success(signupResponse));
       },
-      failure: (error) {
-        emit(SignUpState.error(error: error.apiErrorModel.message ?? ''));
+      failure: (apiErrorModel) {
+        emit(SignUpState.error(apiErrorModel));
       },
     );
   }

@@ -29,5 +29,9 @@ extension StringExtention on String?{
 }
 
 extension ListExtention<T> on List<T>?{
-   bool isEmptyOrNull()=>this==null ||this==[];
+   bool isEmptyOrNull()=>this==null ||this!.isEmpty;
+}
+
+extension MapExtention<K,V> on Map<K,V>?{
+   bool isEmptyOrNull()=>this==null ||this!.isEmpty;
 }

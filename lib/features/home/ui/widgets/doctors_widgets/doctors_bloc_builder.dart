@@ -20,7 +20,7 @@ class DoctorsBlocBuilder extends StatelessWidget {
         
             doctorsSuccess: (doctorsList) =>buildSuccessWidgets(doctorsList),
 
-            doctorsError: (error)=>SizedBox.shrink(),
+            doctorsError: ()=>SizedBox.shrink(),
 
             orElse: () =>SizedBox.shrink(),
             

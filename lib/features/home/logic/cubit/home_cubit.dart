@@ -1,5 +1,4 @@
 import 'package:appointment_app/core/helpers/extentions.dart';
-import 'package:appointment_app/core/networking/api_error_handler.dart';
 import 'package:appointment_app/core/networking/api_result.dart';
 import 'package:appointment_app/features/home/data/models/home_spcialization_response_model.dart';
 import 'package:appointment_app/features/home/data/repo/home_repo.dart';
@@ -23,8 +22,8 @@ class HomeCubit extends Cubit<HomeState> {
         );
         emit(HomeState.success(specialDataList));
       },
-       failure: (error){
-        emit(HomeState.error(error));
+       failure: (apiErrorModel){
+        emit(HomeState.error(apiErrorModel));
        },
        );
   }
@@ -34,7 +33,7 @@ class HomeCubit extends Cubit<HomeState> {
   if(!doctorsList.isEmptyOrNull()){
     emit(HomeState.doctorsSuccess(doctorsList));
   }else{
-    emit(HomeState.doctorsError(ErrorHandler.handle('no data')));
+    emit(HomeState.doctorsError());
   }
   }
 

@@ -134,7 +134,7 @@ return doctorsError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( List<Data>? data)?  success,TResult Function( ErrorHandler error)?  error,TResult Function( List<Doctors>? doctors)?  doctorsSuccess,TResult Function( ErrorHandler error)?  doctorsError,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( List<Data>? data)?  success,TResult Function( ApiErrorModel error)?  error,TResult Function( List<Doctors>? doctors)?  doctorsSuccess,TResult Function()?  doctorsError,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case Loading() when loading != null:
@@ -142,7 +142,7 @@ return loading();case Success() when success != null:
 return success(_that.data);case Error() when error != null:
 return error(_that.error);case DoctorsSuccess() when doctorsSuccess != null:
 return doctorsSuccess(_that.doctors);case DoctorsError() when doctorsError != null:
-return doctorsError(_that.error);case _:
+return doctorsError();case _:
   return orElse();
 
 }
@@ -160,7 +160,7 @@ return doctorsError(_that.error);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( List<Data>? data)  success,required TResult Function( ErrorHandler error)  error,required TResult Function( List<Doctors>? doctors)  doctorsSuccess,required TResult Function( ErrorHandler error)  doctorsError,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( List<Data>? data)  success,required TResult Function( ApiErrorModel error)  error,required TResult Function( List<Doctors>? doctors)  doctorsSuccess,required TResult Function()  doctorsError,}) {final _that = this;
 switch (_that) {
 case _Initial():
 return initial();case Loading():
@@ -168,7 +168,7 @@ return loading();case Success():
 return success(_that.data);case Error():
 return error(_that.error);case DoctorsSuccess():
 return doctorsSuccess(_that.doctors);case DoctorsError():
-return doctorsError(_that.error);case _:
+return doctorsError();case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -185,7 +185,7 @@ return doctorsError(_that.error);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( List<Data>? data)?  success,TResult? Function( ErrorHandler error)?  error,TResult? Function( List<Doctors>? doctors)?  doctorsSuccess,TResult? Function( ErrorHandler error)?  doctorsError,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( List<Data>? data)?  success,TResult? Function( ApiErrorModel error)?  error,TResult? Function( List<Doctors>? doctors)?  doctorsSuccess,TResult? Function()?  doctorsError,}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case Loading() when loading != null:
@@ -193,7 +193,7 @@ return loading();case Success() when success != null:
 return success(_that.data);case Error() when error != null:
 return error(_that.error);case DoctorsSuccess() when doctorsSuccess != null:
 return doctorsSuccess(_that.doctors);case DoctorsError() when doctorsError != null:
-return doctorsError(_that.error);case _:
+return doctorsError();case _:
   return null;
 
 }
@@ -346,7 +346,7 @@ class Error implements HomeState {
   const Error(this.error);
   
 
- final  ErrorHandler error;
+ final  ApiErrorModel error;
 
 /// Create a copy of HomeState
 /// with the given fields replaced by the non-null parameter values.
@@ -378,7 +378,7 @@ abstract mixin class $ErrorCopyWith<$Res> implements $HomeStateCopyWith<$Res> {
   factory $ErrorCopyWith(Error value, $Res Function(Error) _then) = _$ErrorCopyWithImpl;
 @useResult
 $Res call({
- ErrorHandler error
+ ApiErrorModel error
 });
 
 
@@ -398,7 +398,7 @@ class _$ErrorCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') $Res call({Object? error = null,}) {
   return _then(Error(
 null == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
-as ErrorHandler,
+as ApiErrorModel,
   ));
 }
 
@@ -483,66 +483,32 @@ as List<Doctors>?,
 
 
 class DoctorsError implements HomeState {
-  const DoctorsError(this.error);
+  const DoctorsError();
   
 
- final  ErrorHandler error;
 
-/// Create a copy of HomeState
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$DoctorsErrorCopyWith<DoctorsError> get copyWith => _$DoctorsErrorCopyWithImpl<DoctorsError>(this, _$identity);
+
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DoctorsError&&(identical(other.error, error) || other.error == error));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DoctorsError);
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,error);
+int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'HomeState.doctorsError(error: $error)';
+  return 'HomeState.doctorsError()';
 }
 
 
 }
 
-/// @nodoc
-abstract mixin class $DoctorsErrorCopyWith<$Res> implements $HomeStateCopyWith<$Res> {
-  factory $DoctorsErrorCopyWith(DoctorsError value, $Res Function(DoctorsError) _then) = _$DoctorsErrorCopyWithImpl;
-@useResult
-$Res call({
- ErrorHandler error
-});
 
 
-
-
-}
-/// @nodoc
-class _$DoctorsErrorCopyWithImpl<$Res>
-    implements $DoctorsErrorCopyWith<$Res> {
-  _$DoctorsErrorCopyWithImpl(this._self, this._then);
-
-  final DoctorsError _self;
-  final $Res Function(DoctorsError) _then;
-
-/// Create a copy of HomeState
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? error = null,}) {
-  return _then(DoctorsError(
-null == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
-as ErrorHandler,
-  ));
-}
-
-
-}
 
 // dart format on

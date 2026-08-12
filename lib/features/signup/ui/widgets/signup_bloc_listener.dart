@@ -3,6 +3,7 @@ import 'package:appointment_app/core/routing/routes.dart';
 import 'package:appointment_app/core/theming/colors.dart';
 import 'package:appointment_app/core/theming/styles.dart';
 import 'package:appointment_app/features/signup/logic/signup_cubit.dart';
+import 'package:appointment_app/features/signup/logic/signup_state.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -50,13 +51,13 @@ class SignUpBlocListener extends StatelessWidget {
               ),
             );
           },
-          error: (error) {
+          error: (apiErrorModel) {
             context.pop();
             showDialog(
               context: context,
               builder: (context) => AlertDialog(
                 backgroundColor: Colors.white,
-                content: Text(error, style: TextStyles.font15DarkBlueMedium),
+                content: Text(apiErrorModel.getAllErrorMessages(), style: TextStyles.font15DarkBlueMedium),
                 icon: Icon(Icons.error, color: Colors.red, size: 32),
                 actions: [
                   TextButton(
